@@ -94,8 +94,12 @@ Requisiti: Windows 10/11 x64, toolchain MSVC, Rust ≥ 1.85, rete.
 ```powershell
 git clone https://github.com/gmy77/van-allen-dashboard.git
 cd van-allen-dashboard
-cargo run -p vanallen --release      # oppure: .\run.ps1
+.\run.ps1          # build release, copia in dist\vanallen.exe e avvio
+.\run.ps1 -NoRun   # solo build + copia in dist\ (poi si avvia dall'icona)
 ```
+
+`run.ps1` copia sempre la build in `dist\`, perché è da lì che parte l'icona sul desktop;
+se l'app è aperta la chiude prima di sostituire l'exe.
 
 Il primo build compila egui/eframe: pochi minuti, nessun download di SDK grafici.
 

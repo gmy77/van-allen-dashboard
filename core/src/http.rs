@@ -14,6 +14,11 @@ impl Http {
             .tls_config(
                 ureq::tls::TlsConfig::builder()
                     .provider(ureq::tls::TlsProvider::NativeTls)
+                    // Usa l'archivio certificati di Windows. Il default (WebPki)
+                    // disattiva le radici di sistema e schannel rifiuta catene
+                    // come quella di *.workers.dev ("unable to find any
+                    // user-specified roots in the final cert chain").
+                    .root_certs(ureq::tls::RootCerts::PlatformVerifier)
                     .build(),
             )
             .build();
